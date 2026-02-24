@@ -26,9 +26,9 @@ import (
 	coreapplyv1 "k8s.io/client-go/applyconfigurations/core/v1"
 	"k8s.io/utils/ptr"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
 
-	"sigs.k8s.io/lws/test/wrappers"
+	"github.com/xsts-sh/lws/test/wrappers"
 )
 
 func TestGetPVCApplyConfiguration(t *testing.T) {

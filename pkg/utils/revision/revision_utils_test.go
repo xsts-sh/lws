@@ -21,11 +21,11 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/test/wrappers"
 	appsv1 "k8s.io/api/apps/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/test/wrappers"
 )
 
 func TestApplyRevision(t *testing.T) {

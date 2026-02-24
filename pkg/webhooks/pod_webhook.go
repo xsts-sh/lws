@@ -26,12 +26,12 @@ import (
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/pkg/schedulerprovider"
-	"sigs.k8s.io/lws/pkg/utils"
-	acceleratorutils "sigs.k8s.io/lws/pkg/utils/accelerators"
-	podutils "sigs.k8s.io/lws/pkg/utils/pod"
-	statefulsetutils "sigs.k8s.io/lws/pkg/utils/statefulset"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/pkg/schedulerprovider"
+	"github.com/xsts-sh/lws/pkg/utils"
+	acceleratorutils "github.com/xsts-sh/lws/pkg/utils/accelerators"
+	podutils "github.com/xsts-sh/lws/pkg/utils/pod"
+	statefulsetutils "github.com/xsts-sh/lws/pkg/utils/statefulset"
 )
 
 type PodWebhook struct {

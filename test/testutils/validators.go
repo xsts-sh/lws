@@ -32,9 +32,9 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	revisionutils "sigs.k8s.io/lws/pkg/utils/revision"
-	statefulsetutils "sigs.k8s.io/lws/pkg/utils/statefulset"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	revisionutils "github.com/xsts-sh/lws/pkg/utils/revision"
+	statefulsetutils "github.com/xsts-sh/lws/pkg/utils/statefulset"
 )
 
 const (

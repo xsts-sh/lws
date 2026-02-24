@@ -1,19 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "lws.fullname" . }}-controller-manager
+  name: {{ include "xlws.fullname" . }}-controller-manager
   namespace: {{ .Release.Namespace }}
   labels:
     control-plane: controller-manager
-    {{- include "lws.labels" . | nindent 4 }}
-    {{- include "lws.instanceLabel" . | nindent 4 }}
+    {{- include "xlws.labels" . | nindent 4 }}
+    {{- include "xlws.instanceLabel" . | nindent 4 }}
 
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
       control-plane: controller-manager
-      {{- include "lws.selectorLabels" . | nindent 6 }}
+      {{- include "xlws.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       {{- with .Values.podAnnotations }}
@@ -23,13 +23,13 @@ spec:
       {{- end }}
       labels:
         control-plane: controller-manager
-        {{- include "lws.selectorLabels" . | nindent 8 }}
+        {{- include "xlws.selectorLabels" . | nindent 8 }}
     spec:
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      serviceAccountName: {{ include "lws.fullname" . }}-controller-manager
+      serviceAccountName: {{ include "xlws.fullname" . }}-controller-manager
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       terminationGracePeriodSeconds: 10
@@ -94,15 +94,15 @@ spec:
       volumes:
         - name: manager-config
           configMap:
-            name: {{ include "lws.fullname" . }}-manager-config
+            name: {{ include "xlws.fullname" . }}-manager-config
         - name: cert
           secret:
             defaultMode: 420
-            secretName: lws-webhook-server-cert
+            secretName: xlws-webhook-server-cert
         {{- if .Values.enableCertManager }}
         - name: metrics-cert
           secret:
-            secretName: lws-metrics-server-cert
+            secretName: xlws-metrics-server-cert
             optional: false
             items:
               - key: ca.crt

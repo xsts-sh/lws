@@ -1,4 +1,4 @@
-apiVersion: leaderworkerset.x-k8s.io/v1
+apiVersion: leaderworkerset.z-k8s.io/v1
 kind: LeaderWorkerSet
 metadata:
   name: leaderworkerset-multi-template
@@ -30,4 +30,3 @@ spec:
               cpu: "50m"
           ports:
           - containerPort: 8080
-          

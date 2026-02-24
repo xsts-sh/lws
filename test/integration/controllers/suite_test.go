@@ -36,8 +36,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 	volcanov1beta1 "volcano.sh/apis/pkg/apis/scheduling/v1beta1"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/pkg/controllers"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/pkg/controllers"
 	//+kubebuilder:scaffold:imports
 )
 

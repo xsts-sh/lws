@@ -67,7 +67,6 @@ rules:
   - apps
   resources:
   - controllerrevisions
-  - statefulsets
   verbs:
   - create
   - delete
@@ -80,20 +79,44 @@ rules:
   - apps
   resources:
   - controllerrevisions/finalizers
-  - statefulsets/finalizers
   verbs:
   - update
 - apiGroups:
   - apps
   resources:
   - controllerrevisions/status
-  - statefulsets/status
   verbs:
   - get
   - patch
   - update
 - apiGroups:
-  - leaderworkerset.x-k8s.io
+  - apps.x-k8s.io
+  resources:
+  - xstatefulsets
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - apps.x-k8s.io
+  resources:
+  - xstatefulsets/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - apps.x-k8s.io
+  resources:
+  - xstatefulsets/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - leaderworkerset.z-k8s.io
   resources:
   - leaderworkersets
   verbs:
@@ -105,13 +128,13 @@ rules:
   - update
   - watch
 - apiGroups:
-  - leaderworkerset.x-k8s.io
+  - leaderworkerset.z-k8s.io
   resources:
   - leaderworkersets/finalizers
   verbs:
   - update
 - apiGroups:
-  - leaderworkerset.x-k8s.io
+  - leaderworkerset.z-k8s.io
   resources:
   - leaderworkersets/status
   verbs:

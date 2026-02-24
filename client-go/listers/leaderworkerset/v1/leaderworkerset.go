@@ -21,7 +21,7 @@ import (
 	labels "k8s.io/apimachinery/pkg/labels"
 	listers "k8s.io/client-go/listers"
 	cache "k8s.io/client-go/tools/cache"
-	leaderworkersetv1 "sigs.k8s.io/lws/api/leaderworkerset/v1"
+	leaderworkersetv1 "github.com/xsts-sh/lws/api/leaderworkerset/v1"
 )
 
 // LeaderWorkerSetLister helps list LeaderWorkerSets.

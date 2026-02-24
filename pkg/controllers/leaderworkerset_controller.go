@@ -22,6 +22,7 @@ import (
 	"strconv"
 	"time"
 
+	xstsappsv1 "github.com/xsts-sh/xstatefulset/api/apps/v1"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -41,12 +42,12 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/handler"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/pkg/utils"
-	controllerutils "sigs.k8s.io/lws/pkg/utils/controller"
-	podutils "sigs.k8s.io/lws/pkg/utils/pod"
-	revisionutils "sigs.k8s.io/lws/pkg/utils/revision"
-	statefulsetutils "sigs.k8s.io/lws/pkg/utils/statefulset"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/pkg/utils"
+	controllerutils "github.com/xsts-sh/lws/pkg/utils/controller"
+	podutils "github.com/xsts-sh/lws/pkg/utils/pod"
+	revisionutils "github.com/xsts-sh/lws/pkg/utils/revision"
+	statefulsetutils "github.com/xsts-sh/lws/pkg/utils/statefulset"
 )
 
 // LeaderWorkerSetReconciler reconciles a LeaderWorkerSet object
@@ -62,7 +63,7 @@ var (
 
 const (
 	lwsOwnerKey  = ".metadata.controller"
-	fieldManager = "lws"
+	fieldManager = "xlws"
 )
 
 const (
@@ -83,12 +84,12 @@ func NewLeaderWorkerSetReconciler(client client.Client, scheme *runtime.Scheme, 
 }
 
 //+kubebuilder:rbac:groups="",resources=events,verbs=create;watch;update;patch
-//+kubebuilder:rbac:groups=leaderworkerset.x-k8s.io,resources=leaderworkersets,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=leaderworkerset.x-k8s.io,resources=leaderworkersets/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=leaderworkerset.x-k8s.io,resources=leaderworkersets/finalizers,verbs=update
-//+kubebuilder:rbac:groups=apps,resources=statefulsets,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=apps,resources=statefulsets/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=apps,resources=statefulsets/finalizers,verbs=update
+//+kubebuilder:rbac:groups=leaderworkerset.z-k8s.io,resources=leaderworkersets,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=leaderworkerset.z-k8s.io,resources=leaderworkersets/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=leaderworkerset.z-k8s.io,resources=leaderworkersets/finalizers,verbs=update
+//+kubebuilder:rbac:groups=apps.x-k8s.io,resources=xstatefulsets,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=apps.x-k8s.io,resources=xstatefulsets/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=apps.x-k8s.io,resources=xstatefulsets/finalizers,verbs=update
 //+kubebuilder:rbac:groups=core,resources=services,verbs=get;list;watch;create;update;patch;delete
 //+kubebuilder:rbac:groups=core,resources=events,verbs=get;list;watch;create;patch
 //+kubebuilder:rbac:groups=apps,resources=controllerrevisions,verbs=get;list;watch;create;update;patch;delete
@@ -203,9 +204,9 @@ func (r *LeaderWorkerSetReconciler) reconcileHeadlessServices(ctx context.Contex
 func (r *LeaderWorkerSetReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
 		For(&leaderworkerset.LeaderWorkerSet{}).
-		Owns(&appsv1.StatefulSet{}).
+		Owns(&xstsappsv1.XStatefulSet{}).
 		Owns(&corev1.Service{}).
-		Watches(&appsv1.StatefulSet{},
+		Watches(&xstsappsv1.XStatefulSet{},
 			handler.EnqueueRequestsFromMapFunc(func(ctx context.Context, a client.Object) []reconcile.Request {
 				return []reconcile.Request{
 					{NamespacedName: types.NamespacedName{
@@ -218,9 +219,9 @@ func (r *LeaderWorkerSetReconciler) SetupWithManager(mgr ctrl.Manager) error {
 }
 
 func SetupIndexes(indexer client.FieldIndexer) error {
-	return indexer.IndexField(context.Background(), &appsv1.StatefulSet{}, lwsOwnerKey, func(rawObj client.Object) []string {
+	return indexer.IndexField(context.Background(), &xstsappsv1.XStatefulSet{}, lwsOwnerKey, func(rawObj client.Object) []string {
 		// grab the statefulSet object, extract the owner...
-		statefulSet := rawObj.(*appsv1.StatefulSet)
+		statefulSet := rawObj.(*xstsappsv1.XStatefulSet)
 		owner := metav1.GetControllerOf(statefulSet)
 		if owner == nil {
 			return nil
@@ -256,7 +257,7 @@ func SetupIndexes(indexer client.FieldIndexer) error {
 //   - Otherwise, Replicas is equal to spec.Replicas
 //   - One exception here is when unready replicas of leaderWorkerSet is equal to MaxSurge,
 //     we should reclaim the extra replicas gradually to accommodate for the new replicas.
-func (r *LeaderWorkerSetReconciler) rollingUpdateParameters(ctx context.Context, lws *leaderworkerset.LeaderWorkerSet, sts *appsv1.StatefulSet, revisionKey string, leaderWorkerSetUpdated bool) (stsPartition int32, replicas int32, err error) {
+func (r *LeaderWorkerSetReconciler) rollingUpdateParameters(ctx context.Context, lws *leaderworkerset.LeaderWorkerSet, sts *xstsappsv1.XStatefulSet, revisionKey string, leaderWorkerSetUpdated bool) (stsPartition int32, replicas int32, err error) {
 	log := ctrl.LoggerFrom(ctx).WithValues("leaderworkerset", klog.KObj(lws))
 	ctx = ctrl.LoggerInto(ctx, log)
 	lwsReplicas := *lws.Spec.Replicas
@@ -407,7 +408,7 @@ func (r *LeaderWorkerSetReconciler) updateConditions(ctx context.Context, lws *l
 			return false, false, err
 		}
 
-		var sts appsv1.StatefulSet
+		var sts xstsappsv1.XStatefulSet
 		if !noWorkerSts {
 			if err := r.Get(ctx, client.ObjectKey{Namespace: lws.Namespace, Name: pod.Name}, &sts); err != nil {
 				if client.IgnoreNotFound(err) != nil {
@@ -485,7 +486,7 @@ func (r *LeaderWorkerSetReconciler) updateStatus(ctx context.Context, lws *leade
 	log := ctrl.LoggerFrom(ctx)
 
 	// Retrieve the leader StatefulSet.
-	sts := &appsv1.StatefulSet{}
+	sts := &xstsappsv1.XStatefulSet{}
 	if err := r.Get(ctx, types.NamespacedName{Name: lws.Name, Namespace: lws.Namespace}, sts); err != nil {
 		log.Error(err, "Error retrieving leader StatefulSet")
 		return false, err
@@ -560,11 +561,11 @@ func (r *LeaderWorkerSetReconciler) getReplicaStates(ctx context.Context, lws *l
 	stsSelector := client.MatchingLabels(map[string]string{
 		leaderworkerset.SetNameLabelKey: lws.Name,
 	})
-	var stsList appsv1.StatefulSetList
+	var stsList xstsappsv1.XStatefulSetList
 	if err := r.List(ctx, &stsList, stsSelector, client.InNamespace(lws.Namespace)); err != nil {
 		return nil, err
 	}
-	sortedSts := utils.SortByIndex(func(sts appsv1.StatefulSet) (int, error) {
+	sortedSts := utils.SortByIndex(func(sts xstsappsv1.XStatefulSet) (int, error) {
 		return strconv.Atoi(sts.Labels[leaderworkerset.GroupIndexLabelKey])
 	}, stsList.Items, int(stsReplicas))
 
@@ -660,8 +661,8 @@ func calculateContinuousReadyReplicas(states []replicaState) int32 {
 	return continuousReadyCount
 }
 
-func (r *LeaderWorkerSetReconciler) getLeaderStatefulSet(ctx context.Context, lws *leaderworkerset.LeaderWorkerSet) (*appsv1.StatefulSet, error) {
-	sts := &appsv1.StatefulSet{}
+func (r *LeaderWorkerSetReconciler) getLeaderStatefulSet(ctx context.Context, lws *leaderworkerset.LeaderWorkerSet) (*xstsappsv1.XStatefulSet, error) {
+	sts := &xstsappsv1.XStatefulSet{}
 	err := r.Get(ctx, types.NamespacedName{Name: lws.Name, Namespace: lws.Namespace}, sts)
 	if err != nil {
 		if apierrors.IsNotFound(err) {
@@ -672,7 +673,7 @@ func (r *LeaderWorkerSetReconciler) getLeaderStatefulSet(ctx context.Context, lw
 	return sts, nil
 }
 
-func (r *LeaderWorkerSetReconciler) getOrCreateRevisionIfNonExist(ctx context.Context, sts *appsv1.StatefulSet, lws *leaderworkerset.LeaderWorkerSet, recorder record.EventRecorder) (*appsv1.ControllerRevision, error) {
+func (r *LeaderWorkerSetReconciler) getOrCreateRevisionIfNonExist(ctx context.Context, sts *xstsappsv1.XStatefulSet, lws *leaderworkerset.LeaderWorkerSet, recorder record.EventRecorder) (*appsv1.ControllerRevision, error) {
 	revisionKey := ""
 	if sts != nil {
 		// Uses the hash in the leader sts to avoid detecting update in the case where LWS controller is upgraded from a version where
@@ -697,7 +698,7 @@ func (r *LeaderWorkerSetReconciler) getOrCreateRevisionIfNonExist(ctx context.Co
 	return newRevision, err
 }
 
-func (r *LeaderWorkerSetReconciler) getUpdatedRevision(ctx context.Context, sts *appsv1.StatefulSet, lws *leaderworkerset.LeaderWorkerSet, revision *appsv1.ControllerRevision) (*appsv1.ControllerRevision, error) {
+func (r *LeaderWorkerSetReconciler) getUpdatedRevision(ctx context.Context, sts *xstsappsv1.XStatefulSet, lws *leaderworkerset.LeaderWorkerSet, revision *appsv1.ControllerRevision) (*appsv1.ControllerRevision, error) {
 	if sts == nil {
 		return nil, nil
 	}

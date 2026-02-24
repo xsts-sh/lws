@@ -21,16 +21,16 @@ import (
 	runtime "k8s.io/apimachinery/pkg/runtime"
 	schema "k8s.io/apimachinery/pkg/runtime/schema"
 	managedfields "k8s.io/apimachinery/pkg/util/managedfields"
-	v1 "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	internal "sigs.k8s.io/lws/client-go/applyconfiguration/internal"
-	leaderworkersetv1 "sigs.k8s.io/lws/client-go/applyconfiguration/leaderworkerset/v1"
+	v1 "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	internal "github.com/xsts-sh/lws/client-go/applyconfiguration/internal"
+	leaderworkersetv1 "github.com/xsts-sh/lws/client-go/applyconfiguration/leaderworkerset/v1"
 )
 
 // ForKind returns an apply configuration type for the given GroupVersionKind, or nil if no
 // apply configuration type exists for the given GroupVersionKind.
 func ForKind(kind schema.GroupVersionKind) interface{} {
 	switch kind {
-	// Group=leaderworkerset.x-k8s.io, Version=v1
+	// Group=leaderworkerset.z-k8s.io, Version=v1
 	case v1.SchemeGroupVersion.WithKind("LeaderWorkerSet"):
 		return &leaderworkersetv1.LeaderWorkerSetApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("LeaderWorkerSetSpec"):

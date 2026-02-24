@@ -13,6 +13,6 @@ spec:
         type: Utilization
         averageUtilization: 2
   scaleTargetRef:
-    apiVersion: leaderworkerset.x-k8s.io/v1
+    apiVersion: leaderworkerset.z-k8s.io/v1
     kind: LeaderWorkerSet
     name: leaderworkerset-sample

@@ -24,9 +24,9 @@ import (
 	types "k8s.io/apimachinery/pkg/types"
 	watch "k8s.io/apimachinery/pkg/watch"
 	gentype "k8s.io/client-go/gentype"
-	leaderworkersetv1 "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	applyconfigurationleaderworkersetv1 "sigs.k8s.io/lws/client-go/applyconfiguration/leaderworkerset/v1"
-	scheme "sigs.k8s.io/lws/client-go/clientset/versioned/scheme"
+	leaderworkersetv1 "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	applyconfigurationleaderworkersetv1 "github.com/xsts-sh/lws/client-go/applyconfiguration/leaderworkerset/v1"
+	scheme "github.com/xsts-sh/lws/client-go/clientset/versioned/scheme"
 )
 
 // LeaderWorkerSetsGetter has a method to return a LeaderWorkerSetInterface.

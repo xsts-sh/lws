@@ -21,8 +21,8 @@ import (
 	http "net/http"
 
 	rest "k8s.io/client-go/rest"
-	leaderworkersetv1 "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	scheme "sigs.k8s.io/lws/client-go/clientset/versioned/scheme"
+	leaderworkersetv1 "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	scheme "github.com/xsts-sh/lws/client-go/clientset/versioned/scheme"
 )
 
 type LeaderworkersetV1Interface interface {
@@ -30,7 +30,7 @@ type LeaderworkersetV1Interface interface {
 	LeaderWorkerSetsGetter
 }
 
-// LeaderworkersetV1Client is used to interact with features provided by the leaderworkerset.x-k8s.io group.
+// LeaderworkersetV1Client is used to interact with features provided by the leaderworkerset.z-k8s.io group.
 type LeaderworkersetV1Client struct {
 	restClient rest.Interface
 }

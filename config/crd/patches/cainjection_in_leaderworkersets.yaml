@@ -4,4 +4,4 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     cert-manager.io/inject-ca-from: CERTIFICATE_NAMESPACE/CERTIFICATE_NAME
-  name: leaderworkersets.leaderworkerset.x-k8s.io
+  name: leaderworkersets.leaderworkerset.z-k8s.io

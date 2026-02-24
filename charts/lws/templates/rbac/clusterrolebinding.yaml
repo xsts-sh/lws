@@ -3,15 +3,15 @@ kind: ClusterRoleBinding
 metadata:
   labels:
     app.kubernetes.io/instance: manager-rolebinding
-    {{- include "lws.labels" . | nindent 4 }}
-  name: {{ include "lws.fullname" . }}-manager-rolebinding
+    {{- include "xlws.labels" . | nindent 4 }}
+  name: {{ include "xlws.fullname" . }}-manager-rolebinding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: {{ include "lws.fullname" . }}-manager-role
+  name: {{ include "xlws.fullname" . }}-manager-role
 subjects:
   - kind: ServiceAccount
-    name: {{ include "lws.fullname" . }}-controller-manager
+    name: {{ include "xlws.fullname" . }}-controller-manager
     namespace: {{ .Release.Namespace }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -19,13 +19,13 @@ kind: ClusterRoleBinding
 metadata:
   labels:
     app.kubernetes.io/instance: proxy-rolebinding
-    {{- include "lws.labels" . | nindent 4 }}
-  name: {{ include "lws.fullname" . }}-proxy-rolebinding
+    {{- include "xlws.labels" . | nindent 4 }}
+  name: {{ include "xlws.fullname" . }}-proxy-rolebinding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: {{ include "lws.fullname" . }}-proxy-role
+  name: {{ include "xlws.fullname" . }}-proxy-role
 subjects:
   - kind: ServiceAccount
-    name: {{ include "lws.fullname" . }}-controller-manager
+    name: {{ include "xlws.fullname" . }}-controller-manager
     namespace: {{ .Release.Namespace }}

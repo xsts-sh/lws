@@ -23,6 +23,7 @@ import (
 	"strconv"
 	"time"
 
+	xstsappsv1 "github.com/xsts-sh/xstatefulset/api/apps/v1"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -39,13 +40,13 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/apiutil"
 	"sigs.k8s.io/controller-runtime/pkg/predicate"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/pkg/schedulerprovider"
-	acceleratorutils "sigs.k8s.io/lws/pkg/utils/accelerators"
-	controllerutils "sigs.k8s.io/lws/pkg/utils/controller"
-	podutils "sigs.k8s.io/lws/pkg/utils/pod"
-	revisionutils "sigs.k8s.io/lws/pkg/utils/revision"
-	statefulsetutils "sigs.k8s.io/lws/pkg/utils/statefulset"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/pkg/schedulerprovider"
+	acceleratorutils "github.com/xsts-sh/lws/pkg/utils/accelerators"
+	controllerutils "github.com/xsts-sh/lws/pkg/utils/controller"
+	podutils "github.com/xsts-sh/lws/pkg/utils/pod"
+	revisionutils "github.com/xsts-sh/lws/pkg/utils/revision"
+	statefulsetutils "github.com/xsts-sh/lws/pkg/utils/statefulset"
 )
 
 // PodReconciler reconciles a LeaderWorkerSet object
@@ -76,10 +77,10 @@ func (r *PodReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.R
 	// get the leaderWorkerSet name
 	lwsName := pod.Labels[leaderworkerset.SetNameLabelKey]
 	if lwsName == "" {
-		return ctrl.Result{}, errors.New("leaderworkerset.sigs.k8s.io/name label is unexpected missing")
+		return ctrl.Result{}, errors.New("leaderworkerset.z-k8s.io/name label is unexpected missing")
 	}
 	if _, exist := pod.Labels[leaderworkerset.WorkerIndexLabelKey]; !exist {
-		return ctrl.Result{}, errors.New("leaderworkerset.sigs.k8s.io/worker-index label is unexpected missing")
+		return ctrl.Result{}, errors.New("leaderworkerset.z-k8s.io/worker-index label is unexpected missing")
 	}
 	// get the leaderWorkerSet object
 	var leaderWorkerSet leaderworkerset.LeaderWorkerSet
@@ -183,7 +184,7 @@ func (r *PodReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.R
 		Object: obj,
 	}
 
-	var workerSts appsv1.StatefulSet
+	var workerSts xstsappsv1.XStatefulSet
 	if err := r.Get(ctx, types.NamespacedName{Name: pod.Name, Namespace: leaderWorkerSet.Namespace}, &workerSts); err != nil {
 		if client.IgnoreNotFound(err) != nil {
 			return ctrl.Result{}, err
@@ -423,10 +424,10 @@ func (r *PodReconciler) SetupWithManager(mgr ctrl.Manager) error {
 				_, exist := pod.Labels[leaderworkerset.SetNameLabelKey]
 				return exist
 			}
-			if statefulSet, ok := object.(*appsv1.StatefulSet); ok {
+			if statefulSet, ok := object.(*xstsappsv1.XStatefulSet); ok {
 				_, exist := statefulSet.Labels[leaderworkerset.SetNameLabelKey]
 				return exist
 			}
 			return false
-		})).Owns(&appsv1.StatefulSet{}).Complete(r)
+		})).Owns(&xstsappsv1.XStatefulSet{}).Complete(r)
 }

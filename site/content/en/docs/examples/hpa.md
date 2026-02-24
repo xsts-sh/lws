@@ -152,7 +152,7 @@ Here's a complete example showing how to set up HPA with LeaderWorkerSet:
 First, create a LeaderWorkerSet with proper resource requests:
 
 ```yaml
-apiVersion: leaderworkerset.x-k8s.io/v1
+apiVersion: leaderworkerset.z-k8s.io/v1
 kind: LeaderWorkerSet
 metadata:
   name: leaderworkerset-sample
@@ -206,7 +206,7 @@ spec:
         type: Utilization
         averageUtilization: 50
   scaleTargetRef:
-    apiVersion: leaderworkerset.x-k8s.io/v1
+    apiVersion: leaderworkerset.z-k8s.io/v1
     kind: LeaderWorkerSet
     name: leaderworkerset-sample
 ```
@@ -306,7 +306,7 @@ spec:
         type: Utilization
         averageUtilization: 70
   scaleTargetRef:
-    apiVersion: leaderworkerset.x-k8s.io/v1
+    apiVersion: leaderworkerset.z-k8s.io/v1
     kind: LeaderWorkerSet
     name: leaderworkerset-sample
 ```
@@ -350,7 +350,7 @@ spec:
         value: 100
         periodSeconds: 15
   scaleTargetRef:
-    apiVersion: leaderworkerset.x-k8s.io/v1
+    apiVersion: leaderworkerset.z-k8s.io/v1
     kind: LeaderWorkerSet
     name: leaderworkerset-sample
 ```

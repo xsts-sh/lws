@@ -20,7 +20,7 @@ import (
 	"regexp"
 	"strconv"
 
-	appsv1 "k8s.io/api/apps/v1"
+	xstsappsv1 "github.com/xsts-sh/xstatefulset/api/apps/v1"
 )
 
 var (
@@ -45,7 +45,7 @@ func GetParentNameAndOrdinal(name string) (string, int) {
 }
 
 // StatefulsetReady checks whether a sts is ready.
-func StatefulsetReady(sts appsv1.StatefulSet) bool {
+func StatefulsetReady(sts xstsappsv1.XStatefulSet) bool {
 	return *sts.Spec.Replicas == sts.Status.Replicas &&
 		sts.Status.CurrentRevision == sts.Status.UpdateRevision
 }

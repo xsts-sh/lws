@@ -23,10 +23,10 @@ import (
 
 	corev1 "k8s.io/api/core/v1"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
 
-	podutils "sigs.k8s.io/lws/pkg/utils/pod"
-	statefulsetutils "sigs.k8s.io/lws/pkg/utils/statefulset"
+	podutils "github.com/xsts-sh/lws/pkg/utils/pod"
+	statefulsetutils "github.com/xsts-sh/lws/pkg/utils/statefulset"
 )
 
 const (

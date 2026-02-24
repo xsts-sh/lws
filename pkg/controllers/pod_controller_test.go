@@ -21,6 +21,9 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	revisionutils "github.com/xsts-sh/lws/pkg/utils/revision"
+	"github.com/xsts-sh/lws/test/wrappers"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
@@ -31,9 +34,6 @@ import (
 	metaapplyv1 "k8s.io/client-go/applyconfigurations/meta/v1"
 	"k8s.io/utils/ptr"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	revisionutils "sigs.k8s.io/lws/pkg/utils/revision"
-	"sigs.k8s.io/lws/test/wrappers"
 )
 
 func TestConstructWorkerStatefulSetApplyConfiguration(t *testing.T) {

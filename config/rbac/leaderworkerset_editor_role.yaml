@@ -12,7 +12,7 @@ metadata:
   name: leaderworkerset-editor-role
 rules:
 - apiGroups:
-  - leaderworkerset.x-k8s.io
+  - leaderworkerset.z-k8s.io
   resources:
   - leaderworkersets
   verbs:
@@ -24,7 +24,7 @@ rules:
   - update
   - watch
 - apiGroups:
-  - leaderworkerset.x-k8s.io
+  - leaderworkerset.z-k8s.io
   resources:
   - leaderworkersets/status
   verbs:

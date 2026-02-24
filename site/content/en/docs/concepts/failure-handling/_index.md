@@ -38,7 +38,7 @@ When any pod in a group fails, the entire group is recreated if and only if ther
 This feature is currently experimental on versions 0.8+.
 
 ```yaml
-apiVersion: leaderworkerset.x-k8s.io/v1
+apiVersion: leaderworkerset.z-k8s.io/v1
 kind: LeaderWorkerSet
 metadata:
   name: leaderworkerset-sample

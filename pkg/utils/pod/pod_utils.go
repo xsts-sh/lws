@@ -22,7 +22,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/klog/v2"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
 )
 
 // ContainerRestarted return true when there is any container in the pod that gets restarted

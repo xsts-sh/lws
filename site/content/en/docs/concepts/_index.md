@@ -19,7 +19,7 @@ An LWS creates a group of pods based on two different templates (the leader temp
 Here is an example LeaderWorkerSet
 
 ```
-apiVersion: leaderworkerset.x-k8s.io/v1
+apiVersion: leaderworkerset.z-k8s.io/v1
 kind: LeaderWorkerSet
 metadata:
   name: leaderworkerset-sample
@@ -70,7 +70,7 @@ LWS support using different templates for leader and worker pods, if a `leaderTe
 `workerTemplate` will apply to both leader and worker pods.
 
 ```
-apiVersion: leaderworkerset.x-k8s.io/v1
+apiVersion: leaderworkerset.z-k8s.io/v1
 kind: LeaderWorkerSet
 metadata:
   name: leaderworkerset-sample
@@ -91,7 +91,7 @@ spec:
 - **`LeaderReady`:** The LWS controller **delays creating the worker StatefulSet until** the leader Pod is `Ready`.
 
 ```
-apiVersion: leaderworkerset.x-k8s.io/v1
+apiVersion: leaderworkerset.z-k8s.io/v1
 kind: LeaderWorkerSet
 metadata:
   name: leaderworkerset-sample
@@ -108,7 +108,7 @@ you want an LWS replica to be scheduled on the same rack in order to maximize cr
 can be done as follows:
 
 ```
-apiVersion: leaderworkerset.x-k8s.io/v1
+apiVersion: leaderworkerset.z-k8s.io/v1
 kind: LeaderWorkerSet
 metadata:
   name: leaderworkerset-sample
@@ -162,7 +162,7 @@ spec:
 LWS supports the use of `volumeClaimTemplates` for leader and worker pods, allowing the incorporation of storage class in `volumeClaimTemplates` to create persistent volumes in leader and worker pods. Below is an example demonstrating how to utilize `volumeClaimTemplates` in LWS.
 
 ```yaml
-apiVersion: leaderworkerset.x-k8s.io/v1
+apiVersion: leaderworkerset.z-k8s.io/v1
 kind: LeaderWorkerSet
 metadata:
   name: lws

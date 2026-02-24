@@ -28,12 +28,12 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	volcanov1beta1 "volcano.sh/apis/pkg/apis/scheduling/v1beta1"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/pkg/schedulerprovider"
-	acceleratorutils "sigs.k8s.io/lws/pkg/utils/accelerators"
-	"sigs.k8s.io/lws/pkg/webhooks"
-	testutils "sigs.k8s.io/lws/test/testutils"
-	"sigs.k8s.io/lws/test/wrappers"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/pkg/schedulerprovider"
+	acceleratorutils "github.com/xsts-sh/lws/pkg/utils/accelerators"
+	"github.com/xsts-sh/lws/pkg/webhooks"
+	testutils "github.com/xsts-sh/lws/test/testutils"
+	"github.com/xsts-sh/lws/test/wrappers"
 )
 
 var _ = ginkgo.Describe("leaderworkerset pod defaulting, creation and update", func() {

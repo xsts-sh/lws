@@ -1,7 +1,7 @@
 {{/*
 Expand the name of the chart.
 */}}
-{{- define "lws.name" -}}
+{{- define "xlws.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
@@ -10,7 +10,7 @@ Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 If release name contains chart name it will be used as a full name.
 */}}
-{{- define "lws.fullname" -}}
+{{- define "xlws.fullname" -}}
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
 {{- else }}
@@ -26,16 +26,16 @@ If release name contains chart name it will be used as a full name.
 {{/*
 Create chart name and version as used by the chart label.
 */}}
-{{- define "lws.chart" -}}
+{{- define "xlws.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{/*
 Common labels
 */}}
-{{- define "lws.labels" -}}
-helm.sh/chart: {{ include "lws.chart" . }}
-{{ include "lws.nameLabel" . }}
+{{- define "xlws.labels" -}}
+helm.sh/chart: {{ include "xlws.chart" . }}
+{{ include "xlws.nameLabel" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -45,31 +45,31 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{/*
 Selector labels
 */}}
-{{- define "lws.selectorLabels" -}}
-{{ include "lws.nameLabel" . }}
-{{ include "lws.instanceLabel" . }}
+{{- define "xlws.selectorLabels" -}}
+{{ include "xlws.nameLabel" . }}
+{{ include "xlws.instanceLabel" . }}
 {{- end }}
 
 {{/*
 Name label
 */}}
-{{- define "lws.nameLabel" -}}
-app.kubernetes.io/name: {{ include "lws.name" . }}
+{{- define "xlws.nameLabel" -}}
+app.kubernetes.io/name: {{ include "xlws.name" . }}
 {{- end }}
 
 {{/*
 Instance label
 */}}
-{{- define "lws.instanceLabel" -}}
+{{- define "xlws.instanceLabel" -}}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
 Create the name of the service account to use
 */}}
-{{- define "lws.serviceAccountName" -}}
+{{- define "xlws.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create }}
-{{- default (include "lws.fullname" .) .Values.serviceAccount.name }}
+{{- default (include "xlws.fullname" .) .Values.serviceAccount.name }}
 {{- else }}
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}

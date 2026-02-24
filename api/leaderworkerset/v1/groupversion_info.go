@@ -16,17 +16,17 @@ limitations under the License.
 
 // Package v1 contains API Schema definitions for the leaderworkerset v1 API group
 // +kubebuilder:object:generate=true
-// +groupName=leaderworkerset.x-k8s.io
+// +groupName=leaderworkerset.z-k8s.io
 package v1
 
 import (
+	"github.com/xsts-sh/lws/api/leaderworkerset/scheme"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"sigs.k8s.io/lws/api/leaderworkerset/scheme"
 )
 
 var (
 	// GroupVersion is group version used to register these objects
-	GroupVersion = schema.GroupVersion{Group: "leaderworkerset.x-k8s.io", Version: "v1"}
+	GroupVersion = schema.GroupVersion{Group: "leaderworkerset.z-k8s.io", Version: "v1"}
 
 	// SchemeGroupVersion is alias to GroupVersion for client-go libraries.
 	// It is required by pkg/client/informers/externalversions/...

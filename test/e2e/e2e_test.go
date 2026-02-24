@@ -31,12 +31,12 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	v1 "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/test/testutils"
+	testing "github.com/xsts-sh/lws/test/testutils"
+	"github.com/xsts-sh/lws/test/wrappers"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	v1 "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/test/testutils"
-	testing "sigs.k8s.io/lws/test/testutils"
-	"sigs.k8s.io/lws/test/wrappers"
 )
 
 var _ = ginkgo.Describe("leaderWorkerSet e2e tests", func() {

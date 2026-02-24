@@ -25,10 +25,10 @@ import (
 	"k8s.io/apimachinery/pkg/api/resource"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	podutils "sigs.k8s.io/lws/pkg/utils/pod"
-	statefulsetutils "sigs.k8s.io/lws/pkg/utils/statefulset"
-	"sigs.k8s.io/lws/test/wrappers"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	podutils "github.com/xsts-sh/lws/pkg/utils/pod"
+	statefulsetutils "github.com/xsts-sh/lws/pkg/utils/statefulset"
+	"github.com/xsts-sh/lws/test/wrappers"
 )
 
 func TestAddTPUVariables(t *testing.T) {

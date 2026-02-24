@@ -23,8 +23,8 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation/field"
 	"k8s.io/utils/ptr"
 
-	configapi "sigs.k8s.io/lws/api/config/v1alpha1"
-	"sigs.k8s.io/lws/pkg/schedulerprovider"
+	configapi "github.com/xsts-sh/lws/api/config/v1alpha1"
+	"github.com/xsts-sh/lws/pkg/schedulerprovider"
 )
 
 var (

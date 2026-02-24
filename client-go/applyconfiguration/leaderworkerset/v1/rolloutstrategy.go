@@ -18,7 +18,7 @@ limitations under the License.
 package v1
 
 import (
-	leaderworkersetv1 "sigs.k8s.io/lws/api/leaderworkerset/v1"
+	leaderworkersetv1 "github.com/xsts-sh/lws/api/leaderworkerset/v1"
 )
 
 // RolloutStrategyApplyConfiguration represents a declarative configuration of the RolloutStrategy type for use

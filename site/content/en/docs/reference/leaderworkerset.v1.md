@@ -1,19 +1,19 @@
 ---
 title: LeaderWorkerSet API
 content_type: tool-reference
-package: leaderworkerset.x-k8s.io/v1
+package: leaderworkerset.z-k8s.io/v1
 auto_generated: true
-description: Generated API reference documentation for leaderworkerset.x-k8s.io/v1.
+description: Generated API reference documentation for leaderworkerset.z-k8s.io/v1.
 ---
 
 
 ## Resource Types 
 
 
-- [LeaderWorkerSet](#leaderworkerset-x-k8s-io-v1-LeaderWorkerSet)
+- [LeaderWorkerSet](#leaderworkerset-z-k8s-io-v1-LeaderWorkerSet)
   
 
-## `LeaderWorkerSet`     {#leaderworkerset-x-k8s-io-v1-LeaderWorkerSet}
+## `LeaderWorkerSet`     {#leaderworkerset-z-k8s-io-v1-LeaderWorkerSet}
     
 
 **Appears in:**
@@ -27,18 +27,18 @@ description: Generated API reference documentation for leaderworkerset.x-k8s.io/
 <thead><tr><th width="30%">Field</th><th>Description</th></tr></thead>
 <tbody>
     
-<tr><td><code>apiVersion</code><br/>string</td><td><code>leaderworkerset.x-k8s.io/v1</code></td></tr>
+<tr><td><code>apiVersion</code><br/>string</td><td><code>leaderworkerset.z-k8s.io/v1</code></td></tr>
 <tr><td><code>kind</code><br/>string</td><td><code>LeaderWorkerSet</code></td></tr>
     
   
 <tr><td><code>spec</code> <B>[Required]</B><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-LeaderWorkerSetSpec"><code>LeaderWorkerSetSpec</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-LeaderWorkerSetSpec"><code>LeaderWorkerSetSpec</code></a>
 </td>
 <td>
    <span class="text-muted">No description provided.</span></td>
 </tr>
 <tr><td><code>status</code> <B>[Required]</B><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-LeaderWorkerSetStatus"><code>LeaderWorkerSetStatus</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-LeaderWorkerSetStatus"><code>LeaderWorkerSetStatus</code></a>
 </td>
 <td>
    <span class="text-muted">No description provided.</span></td>
@@ -46,12 +46,12 @@ description: Generated API reference documentation for leaderworkerset.x-k8s.io/
 </tbody>
 </table>
 
-## `LeaderWorkerSetSpec`     {#leaderworkerset-x-k8s-io-v1-LeaderWorkerSetSpec}
+## `LeaderWorkerSetSpec`     {#leaderworkerset-z-k8s-io-v1-LeaderWorkerSetSpec}
     
 
 **Appears in:**
 
-- [LeaderWorkerSet](#leaderworkerset-x-k8s-io-v1-LeaderWorkerSet)
+- [LeaderWorkerSet](#leaderworkerset-z-k8s-io-v1-LeaderWorkerSet)
 
 
 <p>One group consists of a single leader and M workers, and the total number of pods in a group is M+1.
@@ -83,14 +83,14 @@ Default to 1.</p>
 </td>
 </tr>
 <tr><td><code>leaderWorkerTemplate</code> <B>[Required]</B><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-LeaderWorkerTemplate"><code>LeaderWorkerTemplate</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-LeaderWorkerTemplate"><code>LeaderWorkerTemplate</code></a>
 </td>
 <td>
    <p>LeaderWorkerTemplate defines the template for leader/worker pods</p>
 </td>
 </tr>
 <tr><td><code>rolloutStrategy</code><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-RolloutStrategy"><code>RolloutStrategy</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-RolloutStrategy"><code>RolloutStrategy</code></a>
 </td>
 <td>
    <p>RolloutStrategy defines the strategy that will be applied to update replicas
@@ -98,14 +98,14 @@ when a revision is made to the leaderWorkerTemplate.</p>
 </td>
 </tr>
 <tr><td><code>startupPolicy</code><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-StartupPolicyType"><code>StartupPolicyType</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-StartupPolicyType"><code>StartupPolicyType</code></a>
 </td>
 <td>
    <p>StartupPolicy determines the startup policy for the worker statefulset.</p>
 </td>
 </tr>
 <tr><td><code>networkConfig</code><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-NetworkConfig"><code>NetworkConfig</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-NetworkConfig"><code>NetworkConfig</code></a>
 </td>
 <td>
    <p>NetworkConfig defines the network configuration of the group</p>
@@ -114,12 +114,12 @@ when a revision is made to the leaderWorkerTemplate.</p>
 </tbody>
 </table>
 
-## `LeaderWorkerSetStatus`     {#leaderworkerset-x-k8s-io-v1-LeaderWorkerSetStatus}
+## `LeaderWorkerSetStatus`     {#leaderworkerset-z-k8s-io-v1-LeaderWorkerSetStatus}
     
 
 **Appears in:**
 
-- [LeaderWorkerSet](#leaderworkerset-x-k8s-io-v1-LeaderWorkerSet)
+- [LeaderWorkerSet](#leaderworkerset-z-k8s-io-v1-LeaderWorkerSet)
 
 
 <p>LeaderWorkerSetStatus defines the observed state of LeaderWorkerSet</p>
@@ -170,12 +170,12 @@ we only select the leader pods.</p>
 </tbody>
 </table>
 
-## `LeaderWorkerTemplate`     {#leaderworkerset-x-k8s-io-v1-LeaderWorkerTemplate}
+## `LeaderWorkerTemplate`     {#leaderworkerset-z-k8s-io-v1-LeaderWorkerTemplate}
     
 
 **Appears in:**
 
-- [LeaderWorkerSetSpec](#leaderworkerset-x-k8s-io-v1-LeaderWorkerSetSpec)
+- [LeaderWorkerSetSpec](#leaderworkerset-z-k8s-io-v1-LeaderWorkerSetSpec)
 
 
 <p>Template of the leader/worker pods, the group will include at least one leader pod.
@@ -216,7 +216,7 @@ Default to 1.</p>
 </td>
 </tr>
 <tr><td><code>restartPolicy</code><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-RestartPolicyType"><code>RestartPolicyType</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-RestartPolicyType"><code>RestartPolicyType</code></a>
 </td>
 <td>
    <p>RestartPolicy defines the restart policy when pod failures happen.
@@ -225,7 +225,7 @@ replace with None policy for the same behavior.</p>
 </td>
 </tr>
 <tr><td><code>subGroupPolicy</code><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-SubGroupPolicy"><code>SubGroupPolicy</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-SubGroupPolicy"><code>SubGroupPolicy</code></a>
 </td>
 <td>
    <p>SubGroupPolicy describes the policy that will be applied when creating subgroups
@@ -253,12 +253,12 @@ the VolumeClaimTemplates.</p>
 </tbody>
 </table>
 
-## `NetworkConfig`     {#leaderworkerset-x-k8s-io-v1-NetworkConfig}
+## `NetworkConfig`     {#leaderworkerset-z-k8s-io-v1-NetworkConfig}
     
 
 **Appears in:**
 
-- [LeaderWorkerSetSpec](#leaderworkerset-x-k8s-io-v1-LeaderWorkerSetSpec)
+- [LeaderWorkerSetSpec](#leaderworkerset-z-k8s-io-v1-LeaderWorkerSetSpec)
 
 
 
@@ -268,7 +268,7 @@ the VolumeClaimTemplates.</p>
     
   
 <tr><td><code>subdomainPolicy</code> <B>[Required]</B><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-SubdomainPolicy"><code>SubdomainPolicy</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-SubdomainPolicy"><code>SubdomainPolicy</code></a>
 </td>
 <td>
    <p>SubdomainPolicy determines the policy that will be used when creating
@@ -278,24 +278,24 @@ the headless service, defaults to shared</p>
 </tbody>
 </table>
 
-## `RestartPolicyType`     {#leaderworkerset-x-k8s-io-v1-RestartPolicyType}
+## `RestartPolicyType`     {#leaderworkerset-z-k8s-io-v1-RestartPolicyType}
     
 (Alias of `string`)
 
 **Appears in:**
 
-- [LeaderWorkerTemplate](#leaderworkerset-x-k8s-io-v1-LeaderWorkerTemplate)
+- [LeaderWorkerTemplate](#leaderworkerset-z-k8s-io-v1-LeaderWorkerTemplate)
 
 
 
 
 
-## `RollingUpdateConfiguration`     {#leaderworkerset-x-k8s-io-v1-RollingUpdateConfiguration}
+## `RollingUpdateConfiguration`     {#leaderworkerset-z-k8s-io-v1-RollingUpdateConfiguration}
     
 
 **Appears in:**
 
-- [RolloutStrategy](#leaderworkerset-x-k8s-io-v1-RolloutStrategy)
+- [RolloutStrategy](#leaderworkerset-z-k8s-io-v1-RolloutStrategy)
 
 
 <p>RollingUpdateConfiguration defines the parameters to be used for RollingUpdateStrategyType.</p>
@@ -357,12 +357,12 @@ When rolling update completes, replicas will fall back to the original replicas.
 </tbody>
 </table>
 
-## `RolloutStrategy`     {#leaderworkerset-x-k8s-io-v1-RolloutStrategy}
+## `RolloutStrategy`     {#leaderworkerset-z-k8s-io-v1-RolloutStrategy}
     
 
 **Appears in:**
 
-- [LeaderWorkerSetSpec](#leaderworkerset-x-k8s-io-v1-LeaderWorkerSetSpec)
+- [LeaderWorkerSetSpec](#leaderworkerset-z-k8s-io-v1-LeaderWorkerSetSpec)
 
 
 <p>RolloutStrategy defines the strategy that the leaderWorkerSet controller
@@ -375,14 +375,14 @@ will use to perform replica updates.</p>
     
   
 <tr><td><code>type</code> <B>[Required]</B><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-RolloutStrategyType"><code>RolloutStrategyType</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-RolloutStrategyType"><code>RolloutStrategyType</code></a>
 </td>
 <td>
    <p>Type defines the rollout strategy, it can only be “RollingUpdate” for now.</p>
 </td>
 </tr>
 <tr><td><code>rollingUpdateConfiguration</code><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-RollingUpdateConfiguration"><code>RollingUpdateConfiguration</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-RollingUpdateConfiguration"><code>RollingUpdateConfiguration</code></a>
 </td>
 <td>
    <p>RollingUpdateConfiguration defines the parameters to be used when type is RollingUpdateStrategyType.</p>
@@ -391,36 +391,36 @@ will use to perform replica updates.</p>
 </tbody>
 </table>
 
-## `RolloutStrategyType`     {#leaderworkerset-x-k8s-io-v1-RolloutStrategyType}
+## `RolloutStrategyType`     {#leaderworkerset-z-k8s-io-v1-RolloutStrategyType}
     
 (Alias of `string`)
 
 **Appears in:**
 
-- [RolloutStrategy](#leaderworkerset-x-k8s-io-v1-RolloutStrategy)
+- [RolloutStrategy](#leaderworkerset-z-k8s-io-v1-RolloutStrategy)
 
 
 
 
 
-## `StartupPolicyType`     {#leaderworkerset-x-k8s-io-v1-StartupPolicyType}
+## `StartupPolicyType`     {#leaderworkerset-z-k8s-io-v1-StartupPolicyType}
     
 (Alias of `string`)
 
 **Appears in:**
 
-- [LeaderWorkerSetSpec](#leaderworkerset-x-k8s-io-v1-LeaderWorkerSetSpec)
+- [LeaderWorkerSetSpec](#leaderworkerset-z-k8s-io-v1-LeaderWorkerSetSpec)
 
 
 
 
 
-## `SubGroupPolicy`     {#leaderworkerset-x-k8s-io-v1-SubGroupPolicy}
+## `SubGroupPolicy`     {#leaderworkerset-z-k8s-io-v1-SubGroupPolicy}
     
 
 **Appears in:**
 
-- [LeaderWorkerTemplate](#leaderworkerset-x-k8s-io-v1-LeaderWorkerTemplate)
+- [LeaderWorkerTemplate](#leaderworkerset-z-k8s-io-v1-LeaderWorkerTemplate)
 
 
 <p>SubGroupPolicy describes the policy that will be applied when creating subgroups.</p>
@@ -432,7 +432,7 @@ will use to perform replica updates.</p>
     
   
 <tr><td><code>subGroupPolicyType</code><br/>
-<a href="#leaderworkerset-x-k8s-io-v1-SubGroupPolicyType"><code>SubGroupPolicyType</code></a>
+<a href="#leaderworkerset-z-k8s-io-v1-SubGroupPolicyType"><code>SubGroupPolicyType</code></a>
 </td>
 <td>
    <p>Defines what type of Subgroups to create. Defaults to
@@ -454,25 +454,25 @@ the extra pod, and will be part of the first subgroup.</p>
 </tbody>
 </table>
 
-## `SubGroupPolicyType`     {#leaderworkerset-x-k8s-io-v1-SubGroupPolicyType}
+## `SubGroupPolicyType`     {#leaderworkerset-z-k8s-io-v1-SubGroupPolicyType}
     
 (Alias of `string`)
 
 **Appears in:**
 
-- [SubGroupPolicy](#leaderworkerset-x-k8s-io-v1-SubGroupPolicy)
+- [SubGroupPolicy](#leaderworkerset-z-k8s-io-v1-SubGroupPolicy)
 
 
 
 
 
-## `SubdomainPolicy`     {#leaderworkerset-x-k8s-io-v1-SubdomainPolicy}
+## `SubdomainPolicy`     {#leaderworkerset-z-k8s-io-v1-SubdomainPolicy}
     
 (Alias of `string`)
 
 **Appears in:**
 
-- [NetworkConfig](#leaderworkerset-x-k8s-io-v1-NetworkConfig)
+- [NetworkConfig](#leaderworkerset-z-k8s-io-v1-NetworkConfig)
 
 
 

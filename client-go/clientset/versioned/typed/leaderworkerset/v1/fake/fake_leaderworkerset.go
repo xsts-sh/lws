@@ -19,9 +19,9 @@ package fake
 
 import (
 	gentype "k8s.io/client-go/gentype"
-	v1 "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	leaderworkersetv1 "sigs.k8s.io/lws/client-go/applyconfiguration/leaderworkerset/v1"
-	typedleaderworkersetv1 "sigs.k8s.io/lws/client-go/clientset/versioned/typed/leaderworkerset/v1"
+	v1 "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	leaderworkersetv1 "github.com/xsts-sh/lws/client-go/applyconfiguration/leaderworkerset/v1"
+	typedleaderworkersetv1 "github.com/xsts-sh/lws/client-go/clientset/versioned/typed/leaderworkerset/v1"
 )
 
 // fakeLeaderWorkerSets implements LeaderWorkerSetInterface

@@ -26,41 +26,41 @@ import (
 const (
 	// Exclusive topology annotation is used to specify the topology which
 	// be used for 1:1 exclusive scheduling.
-	ExclusiveKeyAnnotationKey string = "leaderworkerset.sigs.k8s.io/exclusive-topology"
+	ExclusiveKeyAnnotationKey string = "leaderworkerset.z-k8s.io/exclusive-topology"
 
 	// Subgroup exclusive topology annotation is used to specify the topology
 	// which will be used for 1:1 exclusive scheduling in a given subgroup.
-	SubGroupExclusiveKeyAnnotationKey string = "leaderworkerset.sigs.k8s.io/subgroup-exclusive-topology"
+	SubGroupExclusiveKeyAnnotationKey string = "leaderworkerset.z-k8s.io/subgroup-exclusive-topology"
 
 	// Set name label will record the leaderworkerset name that those resources
 	// (Pod/Service/StatefulSets) belong to.
-	SetNameLabelKey string = "leaderworkerset.sigs.k8s.io/name"
+	SetNameLabelKey string = "leaderworkerset.z-k8s.io/name"
 
 	// Group index label will be added to pods to record which group this
 	// statefulset/pod belong to.
-	GroupIndexLabelKey string = "leaderworkerset.sigs.k8s.io/group-index"
+	GroupIndexLabelKey string = "leaderworkerset.z-k8s.io/group-index"
 
 	// Worker index will be added to pods as a label which is
 	// the index/identity of the pod in the group.
-	WorkerIndexLabelKey string = "leaderworkerset.sigs.k8s.io/worker-index"
+	WorkerIndexLabelKey string = "leaderworkerset.z-k8s.io/worker-index"
 
 	// Size will be added to pods as an annotation which corresponds to
 	// LeaderWorkerSet.Spec.LeaderWorkerTemplate.Size.
-	SizeAnnotationKey string = "leaderworkerset.sigs.k8s.io/size"
+	SizeAnnotationKey string = "leaderworkerset.z-k8s.io/size"
 
 	// Replicas will be added to leader statefulset as an annotation which corresponds to
 	// LeaderWorkerSet.Spec.Replicas
-	ReplicasAnnotationKey string = "leaderworkerset.sigs.k8s.io/replicas"
+	ReplicasAnnotationKey string = "leaderworkerset.z-k8s.io/replicas"
 
 	// Pods that are in the same group will have an annotation that is a unique
 	// hash value.
-	GroupUniqueHashLabelKey string = "leaderworkerset.sigs.k8s.io/group-key"
+	GroupUniqueHashLabelKey string = "leaderworkerset.z-k8s.io/group-key"
 
 	// Worker pods will have an annotation that is the leader pod's name.
-	LeaderPodNameAnnotationKey string = "leaderworkerset.sigs.k8s.io/leader-name"
+	LeaderPodNameAnnotationKey string = "leaderworkerset.z-k8s.io/leader-name"
 
 	// Hash to track the controller revision that matches an LWS object
-	RevisionKey string = "leaderworkerset.sigs.k8s.io/template-revision-hash"
+	RevisionKey string = "leaderworkerset.z-k8s.io/template-revision-hash"
 
 	// Environment variable added to all containers in the LeaderWorkerSet to
 	// address the leader via the leader pod address.
@@ -76,26 +76,26 @@ const (
 
 	// Subgroup index tracks which subgroup the pod is part of. It will be added
 	// as a label to the pod only if LeaderWorkerSet.Spec.SubGroupSize is set.
-	SubGroupIndexLabelKey string = "leaderworkerset.sigs.k8s.io/subgroup-index"
+	SubGroupIndexLabelKey string = "leaderworkerset.z-k8s.io/subgroup-index"
 
 	// SubGroupSize will be added to pods as an annotation which corresponds to
 	// LeaderWorkerSet.Spec.SubGroupPolicy.SubGroupSize
-	SubGroupSizeAnnotationKey string = "leaderworkerset.sigs.k8s.io/subgroup-size"
+	SubGroupSizeAnnotationKey string = "leaderworkerset.z-k8s.io/subgroup-size"
 
 	// Pods that are part of the same subgroup will have the same unique hash value.
-	SubGroupUniqueHashLabelKey string = "leaderworkerset.sigs.k8s.io/subgroup-key"
+	SubGroupUniqueHashLabelKey string = "leaderworkerset.z-k8s.io/subgroup-key"
 
 	// SubGroupPolicyType will be added to leader pods as an annotation which
 	// corresponds to LeaderWorkerSet.Spec.SubGroupPolicy.Type
-	SubGroupPolicyTypeAnnotationKey string = "leaderworkerset.sigs.k8s.io/subgroup-policy-type"
+	SubGroupPolicyTypeAnnotationKey string = "leaderworkerset.z-k8s.io/subgroup-policy-type"
 
 	// Leader pods will have an annotation that determines what type of domain
 	// will be injected. Corresponds to LeaderWorkerSet.Spec.NetworkConfig.SubdomainPolicy
-	SubdomainPolicyAnnotationKey string = "leaderworkerset.sigs.k8s.io/subdomainPolicy"
+	SubdomainPolicyAnnotationKey string = "leaderworkerset.z-k8s.io/subdomainPolicy"
 
 	// Enables feature where the group will be restarted after pod failure if and only if
 	// all pods in the group are not pending
-	RecreateGroupAfterStart string = "leaderworkerset.sigs.k8s.io/experimental-recreate-group-after-start"
+	RecreateGroupAfterStart string = "leaderworkerset.z-k8s.io/experimental-recreate-group-after-start"
 )
 
 // One group consists of a single leader and M workers, and the total number of pods in a group is M+1.
@@ -395,7 +395,7 @@ const (
 //+kubebuilder:object:root=true
 //+kubebuilder:subresource:status
 //+kubebuilder:subresource:scale:specpath=.spec.replicas,statuspath=.status.replicas,selectorpath=.status.hpaPodSelector
-//+kubebuilder:resource:shortName={lws}
+//+kubebuilder:resource:shortName={xlws}
 //+kubebuilder:printcolumn:name="Ready",type="integer",JSONPath=".status.readyReplicas",description="Number of ready replicas"
 //+kubebuilder:printcolumn:name="Desired",type="integer",JSONPath=".spec.replicas",description="Number of desired replicas"
 //+kubebuilder:printcolumn:name="Up-to-date",type="integer",JSONPath=".status.updatedReplicas",description="Number of up-to-date replicas"

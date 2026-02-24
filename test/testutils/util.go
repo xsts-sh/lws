@@ -38,11 +38,11 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/pkg/schedulerprovider"
-	"sigs.k8s.io/lws/pkg/utils"
-	acceleratorutils "sigs.k8s.io/lws/pkg/utils/accelerators"
-	revisionutils "sigs.k8s.io/lws/pkg/utils/revision"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/pkg/schedulerprovider"
+	"github.com/xsts-sh/lws/pkg/utils"
+	acceleratorutils "github.com/xsts-sh/lws/pkg/utils/accelerators"
+	revisionutils "github.com/xsts-sh/lws/pkg/utils/revision"
 )
 
 func MustCreateLws(ctx context.Context, k8sClient client.Client, lws *leaderworkerset.LeaderWorkerSet) {

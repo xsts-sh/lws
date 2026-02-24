@@ -21,8 +21,8 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/xsts-sh/lws/test/wrappers"
 	corev1 "k8s.io/api/core/v1"
-	"sigs.k8s.io/lws/test/wrappers"
 )
 
 func TestContainerRestarted(t *testing.T) {

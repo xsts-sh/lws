@@ -31,11 +31,11 @@ import (
 	metaapplyv1 "k8s.io/client-go/applyconfigurations/meta/v1"
 	"k8s.io/utils/ptr"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
 
+	revisionutils "github.com/xsts-sh/lws/pkg/utils/revision"
+	"github.com/xsts-sh/lws/test/wrappers"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-	revisionutils "sigs.k8s.io/lws/pkg/utils/revision"
-	"sigs.k8s.io/lws/test/wrappers"
 )
 
 func TestLeaderStatefulSetApplyConfig(t *testing.T) {

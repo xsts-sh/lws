@@ -22,8 +22,8 @@ import (
 )
 
 const (
-	validateWebhookConfName = "lws-validating-webhook-configuration"
-	mutatingWebhookConfName = "lws-mutating-webhook-configuration"
+	validateWebhookConfName = "xlws-validating-webhook-configuration"
+	mutatingWebhookConfName = "xlws-mutating-webhook-configuration"
 	caName                  = "lws-ca"
 	caOrg                   = "lws"
 )

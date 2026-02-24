@@ -21,6 +21,12 @@ import (
 
 	"github.com/onsi/ginkgo/v2"
 	"github.com/onsi/gomega"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/pkg/controllers"
+	"github.com/xsts-sh/lws/pkg/schedulerprovider"
+	revisionutils "github.com/xsts-sh/lws/pkg/utils/revision"
+	testing "github.com/xsts-sh/lws/test/testutils"
+	"github.com/xsts-sh/lws/test/wrappers"
 	appsv1 "k8s.io/api/apps/v1"
 	autoscalingv1 "k8s.io/api/autoscaling/v1"
 	corev1 "k8s.io/api/core/v1"
@@ -29,12 +35,6 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/utils/ptr"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/pkg/controllers"
-	"sigs.k8s.io/lws/pkg/schedulerprovider"
-	revisionutils "sigs.k8s.io/lws/pkg/utils/revision"
-	testing "sigs.k8s.io/lws/test/testutils"
-	"sigs.k8s.io/lws/test/wrappers"
 )
 
 var _ = ginkgo.Describe("LeaderWorkerSet controller", func() {

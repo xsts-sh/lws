@@ -6,7 +6,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: lws
     app.kubernetes.io/name: lws
-  name: leaderworkersets.leaderworkerset.x-k8s.io
+  name: leaderworkersets.leaderworkerset.z-k8s.io
 spec:
   conversion:
     strategy: Webhook
@@ -18,13 +18,13 @@ spec:
           path: /convert
       conversionReviewVersions:
         - v1
-  group: leaderworkerset.x-k8s.io
+  group: leaderworkerset.z-k8s.io
   names:
     kind: LeaderWorkerSet
     listKind: LeaderWorkerSetList
     plural: leaderworkersets
     shortNames:
-      - lws
+      - xlws
     singular: leaderworkerset
   scope: Namespaced
   versions:

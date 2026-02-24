@@ -41,7 +41,7 @@ func LeaderWorkerSet(name, namespace string) *LeaderWorkerSetApplyConfiguration 
 	b.WithName(name)
 	b.WithNamespace(namespace)
 	b.WithKind("LeaderWorkerSet")
-	b.WithAPIVersion("leaderworkerset.x-k8s.io/v1")
+	b.WithAPIVersion("leaderworkerset.z-k8s.io/v1")
 	return b
 }
 

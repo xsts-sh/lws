@@ -4,17 +4,17 @@ kind: Certificate
 metadata:
   labels:
     app.kubernetes.io/instance: serving-cert
-    {{- include "lws.labels" . | nindent 4 }}
-  name: lws-metrics-cert
+    {{- include "xlws.labels" . | nindent 4 }}
+  name: xlws-metrics-cert
   namespace: {{ .Release.Namespace }}
 spec:
-  commonName: {{ include "lws.fullname" . }}-metrics
+  commonName: {{ include "xlws.fullname" . }}-metrics
   dnsNames:
-    - {{ include "lws.fullname" . }}-controller-manager-metrics-service.{{ .Release.Namespace }}.svc
-    - {{ include "lws.fullname" . }}-controller-manager-metrics-service.{{ .Release.Namespace }}.svc.cluster.local
+    - {{ include "xlws.fullname" . }}-controller-manager-metrics-service.{{ .Release.Namespace }}.svc
+    - {{ include "xlws.fullname" . }}-controller-manager-metrics-service.{{ .Release.Namespace }}.svc.cluster.local
   issuerRef:
     group: cert-manager.io
     kind: Issuer
-    name: lws-selfsigned-issuer
-  secretName: lws-metrics-server-cert
+    name: xlws-selfsigned-issuer
+  secretName: xlws-metrics-server-cert
 {{- end }}

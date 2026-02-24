@@ -3,8 +3,8 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/instance: webhook-service
-    {{- include "lws.labels" . | nindent 4 }}
-  name: lws-webhook-service
+    {{- include "xlws.labels" . | nindent 4 }}
+  name: xlws-webhook-service
   namespace: {{ .Release.Namespace }}
 spec:
   ports:
@@ -12,5 +12,5 @@ spec:
       protocol: TCP
       targetPort: 9443
   selector:
-    {{- include "lws.selectorLabels" . | nindent 4 }}
+    {{- include "xlws.selectorLabels" . | nindent 4 }}
     control-plane: controller-manager

@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"runtime"
 
-	"sigs.k8s.io/lws/pkg/version"
+	"github.com/xsts-sh/lws/pkg/version"
 )
 
 func adjustCommit(c string) string {

@@ -18,8 +18,8 @@ limitations under the License.
 package leaderworkerset
 
 import (
-	internalinterfaces "sigs.k8s.io/lws/client-go/informers/externalversions/internalinterfaces"
-	v1 "sigs.k8s.io/lws/client-go/informers/externalversions/leaderworkerset/v1"
+	internalinterfaces "github.com/xsts-sh/lws/client-go/informers/externalversions/internalinterfaces"
+	v1 "github.com/xsts-sh/lws/client-go/informers/externalversions/leaderworkerset/v1"
 )
 
 // Interface provides access to each of this group's versions.

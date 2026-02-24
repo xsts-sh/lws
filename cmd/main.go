@@ -37,16 +37,16 @@ import (
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 	volcanov1beta1 "volcano.sh/apis/pkg/apis/scheduling/v1beta1"
 
-	configapi "sigs.k8s.io/lws/api/config/v1alpha1"
-	leaderworkersetv1 "sigs.k8s.io/lws/api/leaderworkerset/v1"
-	"sigs.k8s.io/lws/pkg/cert"
-	"sigs.k8s.io/lws/pkg/config"
-	"sigs.k8s.io/lws/pkg/controllers"
-	"sigs.k8s.io/lws/pkg/schedulerprovider"
-	"sigs.k8s.io/lws/pkg/utils"
-	"sigs.k8s.io/lws/pkg/utils/useragent"
-	"sigs.k8s.io/lws/pkg/version"
-	"sigs.k8s.io/lws/pkg/webhooks"
+	configapi "github.com/xsts-sh/lws/api/config/v1alpha1"
+	leaderworkersetv1 "github.com/xsts-sh/lws/api/leaderworkerset/v1"
+	"github.com/xsts-sh/lws/pkg/cert"
+	"github.com/xsts-sh/lws/pkg/config"
+	"github.com/xsts-sh/lws/pkg/controllers"
+	"github.com/xsts-sh/lws/pkg/schedulerprovider"
+	"github.com/xsts-sh/lws/pkg/utils"
+	"github.com/xsts-sh/lws/pkg/utils/useragent"
+	"github.com/xsts-sh/lws/pkg/version"
+	"github.com/xsts-sh/lws/pkg/webhooks"
 	//+kubebuilder:scaffold:imports
 )
 

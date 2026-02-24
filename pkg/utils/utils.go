@@ -22,13 +22,13 @@ import (
 	"os"
 	"strings"
 
-	appsv1 "k8s.io/api/apps/v1"
+	xstsappsv1 "github.com/xsts-sh/xstatefulset/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	quotav1 "k8s.io/apiserver/pkg/quota/v1"
 	resourcehelper "k8s.io/component-helpers/resource"
 	"k8s.io/utils/ptr"
 
-	leaderworkerset "sigs.k8s.io/lws/api/leaderworkerset/v1"
+	leaderworkerset "github.com/xsts-sh/lws/api/leaderworkerset/v1"
 )
 
 const (
@@ -50,7 +50,7 @@ func NonZeroValue(value int32) int32 {
 }
 
 // SortByIndex returns an ascending list, the length of the list is always specified by the parameter.
-func SortByIndex[T appsv1.StatefulSet | corev1.Pod | int](indexFunc func(T) (int, error), items []T, length int) []T {
+func SortByIndex[T xstsappsv1.XStatefulSet | corev1.Pod | int](indexFunc func(T) (int, error), items []T, length int) []T {
 	result := make([]T, length)
 
 	for _, item := range items {

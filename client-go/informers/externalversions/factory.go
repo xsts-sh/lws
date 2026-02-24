@@ -26,9 +26,9 @@ import (
 	runtime "k8s.io/apimachinery/pkg/runtime"
 	schema "k8s.io/apimachinery/pkg/runtime/schema"
 	cache "k8s.io/client-go/tools/cache"
-	versioned "sigs.k8s.io/lws/client-go/clientset/versioned"
-	internalinterfaces "sigs.k8s.io/lws/client-go/informers/externalversions/internalinterfaces"
-	leaderworkerset "sigs.k8s.io/lws/client-go/informers/externalversions/leaderworkerset"
+	versioned "github.com/xsts-sh/lws/client-go/clientset/versioned"
+	internalinterfaces "github.com/xsts-sh/lws/client-go/informers/externalversions/internalinterfaces"
+	leaderworkerset "github.com/xsts-sh/lws/client-go/informers/externalversions/leaderworkerset"
 )
 
 // SharedInformerOption defines the functional option type for SharedInformerFactory.
